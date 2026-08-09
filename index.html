@@ -344,6 +344,107 @@
 
     .highlight-box p { font-size: 13px; }
 
+    /* ── Delete account section ───────────────────── */
+    .delete-section {
+      background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+      border: 1px solid rgba(239,68,68,0.18);
+    }
+
+    .delete-section .section-header {
+      background: linear-gradient(135deg, rgba(239,68,68,0.06) 0%, rgba(239,68,68,0.02) 100%);
+      border-bottom: 1px solid rgba(239,68,68,0.12);
+    }
+
+    .delete-section .section-icon { background: #ef4444; }
+
+    .delete-what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .delete-col {
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .delete-col.will {
+      background: rgba(239,68,68,0.05);
+      border: 1px solid rgba(239,68,68,0.14);
+    }
+
+    .delete-col.wont {
+      background: rgba(76,175,130,0.05);
+      border: 1px solid rgba(76,175,130,0.16);
+    }
+
+    .delete-col-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .delete-col.will .delete-col-label { color: #ef4444; }
+    .delete-col.wont .delete-col-label { color: var(--green); }
+
+    .delete-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .delete-col li {
+      font-size: 12.5px !important;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.5 !important;
+    }
+
+    .delete-col li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+    }
+
+    .delete-col.will li::before { background: #ef4444; }
+    .delete-col.wont li::before { background: var(--green); }
+
+    .delete-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(239,68,68,0.30);
+    }
+
+    .delete-btn:hover { background: #dc2626; transform: translateY(-1px); }
+
+    .delete-btn svg { width: 16px; height: 16px; }
+
+    .delete-note {
+      margin-top: 14px;
+      font-size: 12px !important;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
     /* ── Contact card ──────────────────────────────── */
     .contact-card {
       display: flex;
@@ -413,6 +514,7 @@
       .section-header { padding: 16px; }
       .not-collected-grid { grid-template-columns: 1fr 1fr; }
       .data-table th, .data-table td { padding: 8px; font-size: 12px; }
+      .delete-what-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -739,6 +841,49 @@
           <li><span class="bullet"></span><span><strong>Opt out of analytics:</strong> Toggle off "Share anonymous usage data" in Settings → Privacy &amp; Permissions at any time. This takes effect immediately.</span></li>
           <li><span class="bullet"></span><span><strong>Opt out of notifications:</strong> Disable reading reminders in Settings → Notifications, or through your device's notification settings.</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- 9b. Delete Account -->
+    <section class="delete-section" id="delete-account">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </div>
+        <h2>Delete Your Account &amp; Data</h2>
+      </div>
+      <div class="section-body">
+        <p>You can request permanent deletion of your Quran kwa Onse account and all associated cloud data at any time. This request is handled directly by the developer and does not require the app to be installed.</p>
+
+        <div class="delete-what-grid">
+          <div class="delete-col will">
+            <div class="delete-col-label">Will Be Deleted</div>
+            <ul>
+              <li>Your account email &amp; login credentials</li>
+              <li>Cloud-synced bookmarks</li>
+              <li>Cloud-synced reading streak</li>
+              <li>Any profile data linked to your account</li>
+            </ul>
+          </div>
+          <div class="delete-col wont">
+            <div class="delete-col-label">Not Affected</div>
+            <ul>
+              <li>Local data on your device (cleared separately via app Settings)</li>
+              <li>Anonymous analytics (already contains no personal data)</li>
+            </ul>
+          </div>
+        </div>
+
+        <p><strong>How to request deletion:</strong> Send an email using the button below with the email address associated with your account. We will process your request and permanently delete your data within <strong>14 days</strong>, and confirm by email once complete.</p>
+
+        <a class="delete-btn" href="mailto:silikaabdullah@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%94%20Quran%20kwa%20Onse&body=Assalamu%20alaikum%2C%0A%0APlease%20permanently%20delete%20my%20Quran%20kwa%20Onse%20account%20and%20all%20associated%20data.%0A%0AMy%20account%20email%3A%20%0A%0AJazakallah%20khair.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          Request Account Deletion
+        </a>
+
+        <p class="delete-note">This opens your email app with a pre-filled message to silikaabdullah@gmail.com. If your email app doesn't open automatically, email us directly and include "Account Deletion Request" in the subject line.</p>
       </div>
     </section>
 
